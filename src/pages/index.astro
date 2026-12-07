@@ -3,6 +3,7 @@ import "../styles/portfolio.css";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}`;
 const docsUrl = "https://evilweasel.github.io/docs/";
+const classroomUrl = "https://github.com/EvilWeasel/classroom-gitflow";
 
 const title = "Tobias Wehrle | Entwickler & IT-Trainer";
 const description = "Tobias Wehrle entwickelt Webanwendungen, arbeitet mit Linux und veröffentlicht freie IT-Lernmaterialien.";
@@ -44,7 +45,8 @@ const focus = [
 ] as const;
 
 const experience = [
-  ["2022–2025", "IT-Trainer für Fachinformatiker", "Lutz & Grub Academy. Unterricht zu Webentwicklung, Linux und UML, dazu externe Schulungen und Prüfungsvorbereitung."],
+  ["Seit 9. Feb. 2026", "IT bei Blain Hydraulics", "Mein Schwerpunkt: IT und Softwareentwicklung."],
+  ["2022 – Mai 2025", "IT-Trainer für Fachinformatiker", "An der Lutz & Grub Academy habe ich Webentwicklung, Linux und UML unterrichtet und angehende Fachinformatiker auf ihre Prüfungen vorbereitet."],
   ["2020–2022", "Fachinformatiker Anwendungsentwicklung", "Abgeschlossene Umschulung bei der Lutz & Grub Academy."],
   ["2015–2020", "Fachkraft für Lebensmitteltechnik", "Ausbildung und anschließende Tätigkeit bei Kaufland Fleischwaren: Qualitätssicherung, Maschinenführung und Arbeitsvorbereitung."],
   ["2014–2015", "Freiwilliges Soziales Jahr", "Beim Arbeiter-Samariter-Bund begleitete ich Kinder mit Behinderung in Kindergärten und Schulen."],
@@ -90,7 +92,7 @@ const experience = [
           <div class="hero-copy">
             <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Entwickler <span aria-hidden="true">/</span> IT-Trainer</p>
             <h1 id="name">Tobias <span class="surname">Wehrle<span class="stop">.</span></span></h1>
-            <p class="intro">Ich baue Webanwendungen, arbeite gern nah am System und teile, was ich dabei lerne.</p>
+            <p class="intro">Ich baue Webanwendungen und arbeite gern nah am System. Was ich lerne, teile ich am liebsten an echten Beispielen.</p>
             <div class="hero-actions">
               <a class="button" href="#projects">Projekte ansehen <span aria-hidden="true" class="arrow arrow-down"></span></a>
               <a class="link inverse" href={docsUrl}>Zu den Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a>
@@ -104,12 +106,19 @@ const experience = [
                 <path d="M-50 408C82 315 235 249 398 266M-42 438C87 337 233 272 407 288" />
                 <path d="M293 80h22m-11-11v22M37 337h18m-9-9v18" />
               </svg>
-              <span class="portrait-plus" aria-hidden="true">+</span>
+              <svg class="portrait-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 17 17"><path d="M8.5 0v17M0 8.5h17" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="portrait-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <path d="M2 5c5.5 0 9 2.5 11 5.5C15 7.5 18.5 5 24 5v13c-5.5 0-9 1.6-11 4.5-2-2.9-5.5-4.5-11-4.5V5Zm11 5.5v12M6 9.8c1.7.4 3.2 1 4.3 2M6 13.3c1.7.4 3.2 1.1 4.3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m16 13 1.5 1.5L21 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>WISSEN<br />WEITERGEBEN.</span>
             </div>
             <figcaption><span>TOBIAS WEHRLE</span><span>HEILBRONN, DE</span></figcaption>
           </figure>
         </div>
-        <div class="hero-index" aria-hidden="true"><span>WEBENTWICKLUNG</span><span>LINUX &amp; DEV TOOLS</span><span>IT-TRAINING</span></div>
+        <div class="hero-index" aria-hidden="true"><span>01 / WEBENTWICKLUNG</span><span>02 / LINUX &amp; DEV TOOLS</span><span>03 / IT-TRAINING</span></div>
       </section>
 
       <section class="work wrap" id="projects" aria-labelledby="work-heading">
@@ -141,21 +150,46 @@ const experience = [
                   {"live" in project && <a class="link" href={project.live}>EvilDocs ansehen <span aria-hidden="true" class="arrow arrow-external"></span></a>}
                   <a class="link" href={project.repository} aria-label={`Source Code: ${project.name}`}>Source Code <span aria-hidden="true" class="arrow arrow-external"></span></a>
                 </div>
-                {project.id === "evildocs" && <div class="teaching-detail">
-                  <p><strong>Eine Übung aus dem Unterricht:</strong> Am Brownie-Rezept üben Teams Branches, Pull Requests und Reviews.</p>
-                  <a class="link" href="https://github.com/EvilWeasel/classroom-gitflow">GitHub-Flow-Übung öffnen <span aria-hidden="true" class="arrow arrow-external"></span></a>
-                </div>}
+
               </div>
             </article>
           ))}
         </div>
+        <aside class="field-note" aria-labelledby="field-note-title">
+          <div class="field-copy">
+            <p class="eyebrow"><span class="index-sticker">01</span> AUS DEM UNTERRICHT</p>
+            <h3 id="field-note-title">Brownies, aber mit Pull Request.</h3>
+            <p>Wer GitHub Flow lernen will, braucht kein großes Softwareprojekt. In meiner Übung reicht ein gemeinsames Brownie-Rezept.</p>
+            <a class="link" href={classroomUrl}>GitHub-Flow-Übung öffnen <span aria-hidden="true" class="arrow arrow-external"></span></a>
+          </div>
+          <div class="field-interactive">
+            <div class="note-ticket">
+              <span class="file-tab">Brownie-Rezept.md</span>
+              <div class="note-diagram" aria-hidden="true">
+                <svg viewBox="0 0 320 90" preserveAspectRatio="none" fill="none">
+                  <path class="note-line" d="M12 30h296M68 30c30 0 21 32 52 32h58c30 0 27-32 58-32" />
+                  <circle cx="68" cy="30" r="6" /><circle cx="148" cy="62" r="6" /><circle cx="236" cy="30" r="6" />
+                </svg>
+                <span>Branch</span><span>Pull Request</span><span>Review</span>
+              </div>
+            </div>
+            <details class="exercise">
+              <summary>So läuft die Übung <span aria-hidden="true" class="exercise-icon"></span></summary>
+              <ol>
+                <li><strong>Branch:</strong> Lege einen eigenen Branch an und ergänze 50 ml Milch.</li>
+                <li><strong>Pull Request:</strong> Schlage deine Änderung vor und beschreibe, was besser wird.</li>
+                <li><strong>Review:</strong> Eine andere Person prüft die Änderung vor dem Merge.</li>
+              </ol>
+            </details>
+          </div>
+        </aside>
       </section>
 
       <section class="profile" id="skills" aria-labelledby="profile-heading">
         <div class="wrap">
           <div class="section-head">
             <div><p class="eyebrow section-number">02 / PROFIL</p><h2 id="profile-heading">Woran ich arbeite<span>.</span></h2></div>
-            <p>Mich interessiert, wie Systeme funktionieren und wie man sie jemand anderem verständlich erklärt.</p>
+            <p>Ich will verstehen, wie etwas funktioniert. Wenn ich es danach erklären kann, umso besser.</p>
           </div>
           <div class="focus-grid">
             {focus.map(([index, label, copy]) => (
@@ -168,7 +202,7 @@ const experience = [
       <section class="career wrap" id="timeline" aria-labelledby="career-heading">
         <div class="section-head">
           <div><p class="eyebrow section-number">03 / WERDEGANG</p><h2 id="career-heading">Mein Weg zur IT<span>.</span></h2></div>
-          <p>Von der Produktion über die Umschulung bis ins Klassenzimmer.</p>
+          <p>Produktion, Umschulung, Klassenzimmer. Heute IT bei Blain Hydraulics.</p>
         </div>
         <div class="career-log">
           <div class="log-bar" aria-hidden="true">
@@ -177,9 +211,9 @@ const experience = [
           </div>
           <ol class="timeline">
             {experience.map(([period, role, copy], index) => (
-              <li class:list={[index >= 2 && "earlier", index === 1 && "turn"]}>
+              <li class:list={[index === 0 && "current", index >= 3 && "earlier", index === 2 && "turn"]}>
                 <span class="commit-mark" aria-hidden="true"></span>
-                <span class="period">{period}</span>
+                <span class="period">{index === 0 ? <><time datetime="2026-02-09">{period}</time><span class="head-chip" aria-hidden="true">HEAD</span></> : period}</span>
                 <div><h3>{role}</h3><p>{copy}</p></div>
               </li>
             ))}

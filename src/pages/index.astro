@@ -1,14 +1,169 @@
 ---
-import Hero from "@/components/hero.astro";
-import ProjectCards from "@/components/project-cards.astro";
-import Skills from "@/components/skills.astro";
-import Timeline from "@/components/timeline.astro";
-import MainLayout from "@/layouts/main-layout.astro";
+import "../styles/portfolio.css";
+
+const title = "Tobias Wehrle | Entwickler & IT-Trainer";
+const description = "Tobias Wehrle entwickelt Webanwendungen, arbeitet mit Linux und veröffentlicht freie IT-Lernmaterialien.";
+const work = [
+  {
+    id: "evildocs",
+    index: "01",
+    eyebrow: "OPEN SOURCE · UNTERRICHT",
+    name: "EvilDocs",
+    description: "Meine Unterrichtsmaterialien als frei zugängliche Website. Aus Markdown und MDX in Obsidian wird mit Astro Starlight eine nachschlagbare Sammlung.",
+    stack: ["Astro Starlight", "Markdown / MDX", "Obsidian"],
+    repository: "https://github.com/EvilWeasel/docs",
+    live: "/docs/",
+  },
+  {
+    id: "lbx",
+    index: "02",
+    eyebrow: "LERNSOFTWARE · PROTOTYP",
+    name: "Learn by Example",
+    description: "Ein Lernprojekt für Webentwicklung: eine Kursplattform mit Video-Streaming, Uploads und Anmeldung.",
+    stack: ["Next.js", "React", "Mux", "Clerk", "UploadThing"],
+    repository: "https://github.com/EvilWeasel/lbx",
+  },
+  {
+    id: "portfolio",
+    index: "03",
+    eyebrow: "WEBSITE · PORTFOLIO",
+    name: "Dieses Portfolio",
+    description: "Entstanden im Unterricht, heute eine eigenständige Website. Der Code bleibt zum Nachlesen und Weiterdenken offen.",
+    stack: ["Astro", "TypeScript", "CSS"],
+    repository: "https://github.com/EvilWeasel/evilweasel.github.io",
+  },
+] as const;
+
+const focus = [
+  ["01", "Webentwicklung", "React und Next.js für Webanwendungen, Astro für Websites mit viel Inhalt. Dazu SQL, wenn Daten eine klare Struktur brauchen."],
+  ["02", "Linux & Dev Tools", "Von vielen Jahren Arch Linux zu NixOS. Deklarative Konfiguration, Git und kleine Automatisierungen gehören für mich zum Alltag."],
+  ["03", "IT-Training", "Webentwicklung, Linux, UML und Programmierung verständlich vermitteln. Am liebsten anhand kleiner Projekte, die tatsächlich laufen."],
+] as const;
+
+const experience = [
+  ["2022–2025", "IT-Trainer für Fachinformatiker", "Lutz & Grub Academy. Unterricht zu Webentwicklung, Linux und UML, dazu externe Schulungen und Prüfungsvorbereitung."],
+  ["2020–2022", "Fachinformatiker Anwendungsentwicklung", "Abgeschlossene Umschulung bei der Lutz & Grub Academy."],
+  ["2015–2020", "Fachkraft für Lebensmitteltechnik", "Ausbildung und anschließende Tätigkeit bei Kaufland Fleischwaren: Qualitätssicherung, Maschinenführung und Arbeitsvorbereitung."],
+  ["2014–2015", "Freiwilliges Soziales Jahr", "Beim Arbeiter-Samariter-Bund begleitete ich Kinder mit Behinderung in Kindergärten und Schulen."],
+] as const;
 ---
 
-<MainLayout>
-  <Hero />
-  <Skills />
-  <ProjectCards />
-  <Timeline />
-</MainLayout>
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#191817" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site?.href} />
+    <link rel="canonical" href={Astro.site?.href} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="signature" href="#top" aria-label="Tobias Wehrle, Start">
+          <span class="mark" aria-hidden="true">tw<span>.</span></span><span class="handle">evilweasel</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <a href="#projects">Projekte</a><a href="#skills">Profil</a><a href="#timeline">Werdegang</a>
+        </nav>
+        <a class="header-github" href="https://github.com/EvilWeasel">GitHub <span aria-hidden="true" class="arrow arrow-external"></span></a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="hero" aria-labelledby="name">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Entwickler <span aria-hidden="true">/</span> IT-Trainer</p>
+            <h1 id="name">Tobias<br class="name-break" /> Wehrle<span>.</span></h1>
+            <p class="intro">Ich baue Webanwendungen, arbeite gern nah am System und teile, was ich dabei lerne.</p>
+            <div class="hero-actions">
+              <a class="button" href="#projects">Projekte ansehen <span aria-hidden="true" class="arrow arrow-down"></span></a>
+              <a class="link inverse" href="/docs/">Zu den Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <div class="portrait-panel">
+              <span class="portrait-label" aria-hidden="true">FIG 01&nbsp; / &nbsp;TW</span>
+              <div class="portrait-orbit" aria-hidden="true"></div>
+              <img src="/portrait.webp" alt="Porträt von Tobias Wehrle" width="800" height="799" fetchpriority="high" />
+              <span class="portrait-plus" aria-hidden="true">+</span>
+            </div>
+            <figcaption><span>TOBIAS WEHRLE</span><span>HEILBRONN, DE</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work wrap" id="projects" aria-labelledby="work-heading">
+        <div class="section-head">
+          <div><p class="eyebrow section-number">01 / ARBEITEN</p><h2 id="work-heading">Ausgewählte Projekte<span>.</span></h2></div>
+          <p>Websites und Lernprojekte mit offenem Code.</p>
+        </div>
+        <div class="project-grid">
+          {work.map((project) => (
+            <article id={project.id} class:list={["project", project.id]}>
+              <div class="project-art" aria-hidden="true">
+                <span class="project-code">/ {project.index}</span>
+                {project.id === "evildocs" && <div class="doc-graphic"><div><i></i><i></i><i></i><i></i></div><div><b>&num; Hallo, Welt!</b><i></i><i></i><i></i><em>./unterricht/</em></div></div>}
+                {project.id === "lbx" && <div class="video-graphic"><span class="play-icon"></span><i></i><i></i></div>}
+                {project.id === "portfolio" && <div class="type-graphic">tw<span>.</span><small>&lcub; &#125;</small></div>}
+              </div>
+              <div class="project-copy">
+                <p class="eyebrow">{project.eyebrow}</p>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <ul class="tags" aria-label="Technologien">{project.stack.map((item) => <li>{item}</li>)}</ul>
+                <div class="project-links">
+                  {"live" in project && <a class="link" href={project.live}>EvilDocs ansehen <span aria-hidden="true" class="arrow arrow-external"></span></a>}
+                  <a class="link" href={project.repository} aria-label={`Source Code: ${project.name}`}>Source Code <span aria-hidden="true" class="arrow arrow-external"></span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="profile" id="skills" aria-labelledby="profile-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="eyebrow section-number">02 / PROFIL</p><h2 id="profile-heading">Woran ich arbeite<span>.</span></h2></div>
+            <p>Mich interessiert, wie Systeme funktionieren und wie man sie jemand anderem verständlich erklärt.</p>
+          </div>
+          <div class="focus-grid">
+            {focus.map(([index, label, copy]) => (
+              <article><span class="focus-index" aria-hidden="true">/{index}</span><h3>{label}</h3><p>{copy}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="career wrap" id="timeline" aria-labelledby="career-heading">
+        <div class="section-head">
+          <div><p class="eyebrow section-number">03 / WERDEGANG</p><h2 id="career-heading">Mein Weg zur IT<span>.</span></h2></div>
+        </div>
+        <ol class="timeline">
+          {experience.map(([period, role, copy]) => (
+            <li><span class="period">{period}</span><div><h3>{role}</h3><p>{copy}</p></div></li>
+          ))}
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div><a class="signature" href="#top"><span class="mark" aria-hidden="true">tw<span>.</span></span><span>Tobias Wehrle</span></a><p>Entwickler &amp; IT-Trainer</p></div>
+        <div class="footer-links"><a class="link inverse" href="https://github.com/EvilWeasel">GitHub <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href="/docs/">Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href="#top">Nach oben <span aria-hidden="true" class="arrow arrow-up"></span></a></div>
+      </div>
+    </footer>
+  </body>
+</html>

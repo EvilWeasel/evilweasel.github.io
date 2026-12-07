@@ -1,6 +1,9 @@
 ---
 import "../styles/portfolio.css";
 
+const asset = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}`;
+const docsUrl = "https://evilweasel.github.io/docs/";
+
 const title = "Tobias Wehrle | Entwickler & IT-Trainer";
 const description = "Tobias Wehrle entwickelt Webanwendungen, arbeitet mit Linux und veröffentlicht freie IT-Lernmaterialien.";
 const work = [
@@ -12,7 +15,7 @@ const work = [
     description: "Meine Unterrichtsmaterialien als frei zugängliche Website. Aus Markdown und MDX in Obsidian wird mit Astro Starlight eine nachschlagbare Sammlung.",
     stack: ["Astro Starlight", "Markdown / MDX", "Obsidian"],
     repository: "https://github.com/EvilWeasel/docs",
-    live: "/docs/",
+    live: docsUrl,
   },
   {
     id: "lbx",
@@ -55,7 +58,8 @@ const experience = [
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#191817" />
+    <meta name="theme-color" content="#f3f0fb" />
+    {import.meta.env.BASE_URL !== "/" && <meta name="robots" content="noindex" /> }
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
@@ -63,7 +67,7 @@ const experience = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.site?.href} />
     <link rel="canonical" href={Astro.site?.href} />
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href={asset("mark.svg")} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
@@ -71,7 +75,7 @@ const experience = [
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         <a class="signature" href="#top" aria-label="Tobias Wehrle, Start">
-          <span class="mark" aria-hidden="true">tw<span>.</span></span><span class="handle">evilweasel</span>
+          <span class="mark" aria-hidden="true">tw<span>.</span></span><span class="handle">Tobias Wehrle<small>evilweasel</small></span>
         </a>
         <nav aria-label="Hauptnavigation">
           <a href="#projects">Projekte</a><a href="#skills">Profil</a><a href="#timeline">Werdegang</a>
@@ -81,27 +85,31 @@ const experience = [
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero" id="hero" aria-labelledby="name">
-        <div class="wrap hero-grid">
+      <section class="hero wrap" id="hero" aria-labelledby="name">
+        <div class="hero-main">
           <div class="hero-copy">
             <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Entwickler <span aria-hidden="true">/</span> IT-Trainer</p>
-            <h1 id="name">Tobias<br class="name-break" /> Wehrle<span>.</span></h1>
+            <h1 id="name">Tobias <span class="surname">Wehrle<span class="stop">.</span></span></h1>
             <p class="intro">Ich baue Webanwendungen, arbeite gern nah am System und teile, was ich dabei lerne.</p>
             <div class="hero-actions">
               <a class="button" href="#projects">Projekte ansehen <span aria-hidden="true" class="arrow arrow-down"></span></a>
-              <a class="link inverse" href="/docs/">Zu den Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a>
+              <a class="link inverse" href={docsUrl}>Zu den Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a>
             </div>
           </div>
           <figure class="portrait">
             <div class="portrait-panel">
-              <span class="portrait-label" aria-hidden="true">FIG 01&nbsp; / &nbsp;TW</span>
-              <div class="portrait-orbit" aria-hidden="true"></div>
-              <img src="/portrait.webp" alt="Porträt von Tobias Wehrle" width="800" height="799" fetchpriority="high" />
+              <span class="portrait-label" aria-hidden="true">FIG 01 / PORTRÄT</span>
+              <img src={asset("portrait.webp")} alt="Porträt von Tobias Wehrle" width="800" height="799" fetchpriority="high" />
+              <svg class="portrait-orbit" aria-hidden="true" viewBox="0 0 360 420" preserveAspectRatio="none">
+                <path d="M-50 408C82 315 235 249 398 266M-42 438C87 337 233 272 407 288" />
+                <path d="M293 80h22m-11-11v22M37 337h18m-9-9v18" />
+              </svg>
               <span class="portrait-plus" aria-hidden="true">+</span>
             </div>
             <figcaption><span>TOBIAS WEHRLE</span><span>HEILBRONN, DE</span></figcaption>
           </figure>
         </div>
+        <div class="hero-index" aria-hidden="true"><span>WEBENTWICKLUNG</span><span>LINUX &amp; DEV TOOLS</span><span>IT-TRAINING</span></div>
       </section>
 
       <section class="work wrap" id="projects" aria-labelledby="work-heading">
@@ -114,7 +122,13 @@ const experience = [
             <article id={project.id} class:list={["project", project.id]}>
               <div class="project-art" aria-hidden="true">
                 <span class="project-code">/ {project.index}</span>
-                {project.id === "evildocs" && <div class="doc-graphic"><div><i></i><i></i><i></i><i></i></div><div><b>&num; Hallo, Welt!</b><i></i><i></i><i></i><em>./unterricht/</em></div></div>}
+                {project.id === "evildocs" && <div class="doc-graphic">
+                  <div class="doc-toolbar"><i></i><i></i><i></i><b>evilweasel / docs</b></div>
+                  <div class="doc-layout">
+                    <div class="doc-sidebar"><b>Linux</b><span>Git</span><span>Webentwicklung</span></div>
+                    <div class="doc-body"><small>UNTERRICHT / LINUX</small><strong>Hallo, Welt!</strong><code><span>&gt;</span> pwd</code></div>
+                  </div>
+                </div>}
                 {project.id === "lbx" && <div class="video-graphic"><span class="play-icon"></span><i></i><i></i></div>}
                 {project.id === "portfolio" && <div class="type-graphic">tw<span>.</span><small>&lcub; &#125;</small></div>}
               </div>
@@ -127,6 +141,10 @@ const experience = [
                   {"live" in project && <a class="link" href={project.live}>EvilDocs ansehen <span aria-hidden="true" class="arrow arrow-external"></span></a>}
                   <a class="link" href={project.repository} aria-label={`Source Code: ${project.name}`}>Source Code <span aria-hidden="true" class="arrow arrow-external"></span></a>
                 </div>
+                {project.id === "evildocs" && <div class="teaching-detail">
+                  <p><strong>Eine Übung aus dem Unterricht:</strong> Am Brownie-Rezept üben Teams Branches, Pull Requests und Reviews.</p>
+                  <a class="link" href="https://github.com/EvilWeasel/classroom-gitflow">GitHub-Flow-Übung öffnen <span aria-hidden="true" class="arrow arrow-external"></span></a>
+                </div>}
               </div>
             </article>
           ))}
@@ -150,19 +168,30 @@ const experience = [
       <section class="career wrap" id="timeline" aria-labelledby="career-heading">
         <div class="section-head">
           <div><p class="eyebrow section-number">03 / WERDEGANG</p><h2 id="career-heading">Mein Weg zur IT<span>.</span></h2></div>
+          <p>Von der Produktion über die Umschulung bis ins Klassenzimmer.</p>
         </div>
-        <ol class="timeline">
-          {experience.map(([period, role, copy]) => (
-            <li><span class="period">{period}</span><div><h3>{role}</h3><p>{copy}</p></div></li>
-          ))}
-        </ol>
+        <div class="career-log">
+          <div class="log-bar" aria-hidden="true">
+            <span class="log-dot"></span><span>Werdegang / Historie</span>
+            <span class="log-legend"><i></i>IT <i></i>Vor der IT</span>
+          </div>
+          <ol class="timeline">
+            {experience.map(([period, role, copy], index) => (
+              <li class:list={[index >= 2 && "earlier", index === 1 && "turn"]}>
+                <span class="commit-mark" aria-hidden="true"></span>
+                <span class="period">{period}</span>
+                <div><h3>{role}</h3><p>{copy}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap footer-inner">
         <div><a class="signature" href="#top"><span class="mark" aria-hidden="true">tw<span>.</span></span><span>Tobias Wehrle</span></a><p>Entwickler &amp; IT-Trainer</p></div>
-        <div class="footer-links"><a class="link inverse" href="https://github.com/EvilWeasel">GitHub <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href="/docs/">Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href="#top">Nach oben <span aria-hidden="true" class="arrow arrow-up"></span></a></div>
+        <div class="footer-links"><a class="link inverse" href="https://github.com/EvilWeasel">GitHub <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href={docsUrl}>Lernmaterialien <span aria-hidden="true" class="arrow arrow-external"></span></a><a class="link inverse" href="#top">Nach oben <span aria-hidden="true" class="arrow arrow-up"></span></a></div>
       </div>
     </footer>
   </body>
